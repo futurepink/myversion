@@ -1,0 +1,5 @@
+const intro=document.getElementById('intro'),env=document.getElementById('env'),site=document.getElementById('site'),scene=document.querySelector('.scene');
+env.onclick=()=>{env.classList.add('open');setTimeout(()=>{intro.classList.add('hide');site.classList.add('show');setTimeout(()=>scene.classList.add('open'),500)},900)};
+const target=new Date('2026-10-24T16:00:00+05:00').getTime();
+function tick(){let x=Math.max(0,target-Date.now());document.querySelector('#d').textContent=Math.floor(x/864e5);document.querySelector('#h').textContent=String(Math.floor(x%864e5/36e5)).padStart(2,'0');document.querySelector('#m').textContent=String(Math.floor(x%36e5/6e4)).padStart(2,'0');document.querySelector('#s').textContent=String(Math.floor(x%6e4/1e3)).padStart(2,'0')}tick();setInterval(tick,1000);
+const audio=document.getElementById('audio'),music=document.getElementById('music');music.onclick=async()=>{if(!audio.src){alert('Положи MP3 в assets и назови music.mp3');return}if(audio.paused){await audio.play();music.textContent='Ⅱ'}else{audio.pause();music.textContent='♫'}};
